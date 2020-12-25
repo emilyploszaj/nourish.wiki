@@ -10,7 +10,8 @@ Nourish groups are stored in the `groups` field of the root object. This is an a
 | `decay` | How fast the nutrient decays. `0.1` is about "normal" based on the default configuration |
 | `multiplier` | The multiplier that gets applied to food values before it is added to a nutrient, a value of `2.0` will double the amount this nutrient fills up when a player eats a food with it |
 | `color` | A six digit hexadecimal color code (note: without the `#`) that is used to display the nutrient's bar in the Nourish GUI |
-| `secondary` | A non-required value that defaults to `false`. Secondary groups are displayed under the "Secondary" header in the Nourish GUI, and the default config uses this to signify that the `sweets` group should not be kept high like the other groups, though this usage is arbitrary and can be used to signify an arbitrary meaning. The secondary header's display text can even be modified in the lang file as `nourish.gui.secondary`
+| `secondary` | A non-required value that defaults to `false`. Secondary groups are displayed under the "Secondary" header in the Nourish GUI, and the default config uses this to signify that the `sweets` group should not be kept high like the other groups, though this usage is arbitrary and can be used to signify an arbitrary meaning. The secondary header's display text can even be modified in the lang file as `nourish.gui.secondary` |
+| `description` | A non-required value that defaults to `false`. Setting this to `true` will enable showing a description when the group's bar is hovered in the Nourish GUI. A description is pulled from the lang tag `nourish.group.description.[name]` |
 
 Here is the default group configuration for the `carbohydrates` group as an example:
 ```json
