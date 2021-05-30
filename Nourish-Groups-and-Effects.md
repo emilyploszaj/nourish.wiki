@@ -73,3 +73,6 @@ Here is an example using the default config of an effect that triggers when the 
     ]
 }
 ```
+
+### Profiles
+As of 1.3.0, Nourish supports alternate nutrient profiles for more complex modpacks. In the root `nourish.json` config file, profiles are read from the array `profiles`. Each object is the same as the base file, with a `groups` and `effects` array, as well as an additional `name` field, which will be used as the profile's identifier. A player can switch profiles by running `/nourish profile [name]`, or, but having the command run *on* them, such as `/execute as @a run nourish profile [name]`.
