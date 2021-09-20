@@ -29,24 +29,32 @@ Display name for a group is registered in lang files, the default ones are liste
 The format is `nourish.group.[name]`
 
 ### Effects
-Nourish effects are stored in the `effects` field of the root object. An effect contains two fields: a list of `conditions`, and a list of `status_effects`.
+Nourish effects are stored in the `effects` field of the root object. An effect contains two fields: a list of `conditions`, a list of `status_effects`, and a list of `attributes`.
 
 Conditions provide a list of nutrients whose values are averaged and compared against a provided range of valid values. All conditions of an effect must pass for an effect to apply. A condition's values are below:
 
 | Name | Description |
 | --- | --- |
 | `groups` | A list of nutrients to average for this condition |
-| `above` | A value `0.0` to `1.0` to test for being above, not required if `below` is present |
+| `above` | A value `0.0` to `1.0` to test for being above or equal to, not required if `below` is present |
 | `below` | A value `0.0` to `1.0` to test for being below, not required if `above` is present |
 
-Status effects provide a type of potion effect to apply if all of the conditions of the object are met. A status effect's values are below:
+Status effects provide a type of "potion" effect to apply if all of the conditions of the object are met. A status effect's values are below:
 
 | Name | Description |
 | --- | --- |
 | `status` | The name of the status effect |
 | `level` | The level of the effect to apply (note: `0` is used for level 1 of a status effect in Minecraft, so passing `"level": 1` for a status would result in it being level 2 in game |
 
-Here is an example using the default config of an effect that triggers when the average of the 5 main food groups falls below 40% full, giving the player weakness 1 and mining fatigue 1:
+Attributes provide a player entity attributes if all of the conditions of the object are met. An attribute's values are below:
+
+| Name | Description |
+| --- | --- |
+| `name` | An id of the attribute, such as `minecraft:generic.max_health` |
+| `operation` | The operation to apply, either `addition`, `multiply_base`, or `multiply_total` |
+| `value` | The value to apply with the operation |
+
+Here is an example using the default config of an effect that triggers when the average of the 5 main food groups falls below 40% full, giving the player weakness 1 and mining fatigue 1, and removing a single heart from their max health:
 ```json
 {
     "conditions": [
@@ -69,6 +77,13 @@ Here is an example using the default config of an effect that triggers when the 
         {
             "status": "mining_fatigue",
             "level": 0
+        }
+    ],
+    "attributes": [
+        {
+            "name": "generic.max_health",
+            "operation": "addition",
+            "value": -2.0
         }
     ]
 }
