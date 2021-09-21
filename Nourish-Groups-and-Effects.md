@@ -52,7 +52,7 @@ Attributes provide a player entity attributes if all of the conditions of the ob
 | --- | --- |
 | `name` | An id of the attribute, such as `minecraft:generic.max_health` |
 | `operation` | The operation to apply, either `addition`, `multiply_base`, or `multiply_total` |
-| `value` | The value to apply with the operation |
+| `amount` | The value to apply with the operation |
 
 Here is an example using the default config of an effect that triggers when the average of the 5 main food groups falls below 40% full, giving the player weakness 1 and mining fatigue 1, and removing a single heart from their max health:
 ```json
@@ -83,7 +83,7 @@ Here is an example using the default config of an effect that triggers when the 
         {
             "name": "generic.max_health",
             "operation": "addition",
-            "value": -2.0
+            "amount": -2.0
         }
     ]
 }
